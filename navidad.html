@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#081326">
+<title>Navidad 🎄</title>
+<style>
+:root{--night:#071326;--gold:#ffd778;--cream:#fff5d9;--pink:#ff8fc7;--cyan:#8be9ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% 5%,#263d70 0%,#101d3c 38%,#071326 78%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;z-index:-1;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#b8d7ff 1px,transparent 1px);background-size:73px 73px,113px 113px;background-position:0 0,35px 48px}
+button{font:inherit}.snow{position:fixed;top:-12px;color:#fff;z-index:5;pointer-events:none;text-shadow:0 0 8px #fff;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg);opacity:.15}}
+.glow{position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(75px);opacity:.18;pointer-events:none;z-index:-1}.glow.one{background:#ff4e9b;top:20%;left:-130px}.glow.two{background:#3c9fff;right:-140px;top:55%}
+.wrap{width:min(100% - 30px,760px);margin:auto;padding:24px 0 55px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#d8e4ff;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.pill{border:1px solid #ffffff2b;background:#ffffff0c;padding:8px 12px;border-radius:99px;backdrop-filter:blur(10px)}
+.hero{text-align:center;padding:42px 0 20px;position:relative}.kicker{color:var(--gold);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(3.3rem,13vw,6.8rem);line-height:.98;margin:14px 0 12px;color:var(--gold);text-shadow:0 4px 0 #8c4e27,0 0 28px #ffc85c88}
+.subtitle{font-size:clamp(1rem,4vw,1.2rem);color:#f5f2ff;max-width:540px;margin:auto;line-height:1.55}
+.scene{height:300px;max-width:530px;margin:20px auto 6px;position:relative;display:grid;place-items:center}
+.tree{position:absolute;bottom:16px;width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:260px solid #0b654d;filter:drop-shadow(0 10px 18px #0008)}
+.tree:before,.tree:after{content:"";position:absolute;left:-96px;border-left:96px solid transparent;border-right:96px solid transparent}
+.tree:before{top:74px;border-bottom:130px solid #0d7958}.tree:after{top:145px;left:-73px;border-left:73px solid transparent;border-right:73px solid transparent;border-bottom:100px solid #0b5a47}
+.trunk{position:absolute;bottom:0;width:43px;height:58px;background:linear-gradient(90deg,#69361f,#a85e32,#63301e);border-radius:5px}
+.ornament{position:absolute;width:17px;height:17px;border-radius:50%;z-index:2;box-shadow:0 0 12px currentColor}
+.o1{background:#ff5968;color:#ff5968;top:78px;left:43%}.o2{background:#ffd36c;color:#ffd36c;top:137px;left:60%}.o3{background:#a9e8ff;color:#a9e8ff;top:190px;left:37%}.o4{background:#ff8ac9;color:#ff8ac9;top:225px;left:57%}
+.star-top{position:absolute;top:3px;font-size:3rem;color:#ffe17c;text-shadow:0 0 25px #ffce54;z-index:3;animation:twinkle 2s infinite}
+.lightstring{position:absolute;z-index:3;width:190px;height:170px;border:2px dotted #ffdc83aa;border-color:#ffdc83aa transparent transparent;border-radius:50%;top:95px;transform:rotate(14deg)}
+@keyframes twinkle{50%{transform:rotate(18deg) scale(1.25);filter:drop-shadow(0 0 12px #ffe58b)}}
+.section-title{text-align:center;font-family:Georgia,serif;font-size:1.8rem;color:var(--gold);margin:30px 0 8px}
+.hint{text-align:center;color:#c7d5f2;font-size:.9rem;margin:0 0 18px}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gift{min-height:135px;border:1px solid #ffffff25;border-radius:20px;background:linear-gradient(145deg,#ffffff18,#ffffff08);color:white;padding:15px 8px;cursor:pointer;position:relative;overflow:hidden;backdrop-filter:blur(12px);box-shadow:0 12px 28px #0003;transition:transform .2s,border-color .2s}
+.gift:active{transform:scale(.95)}.gift:hover{border-color:#ffdf8c99;transform:translateY(-3px)}
+.gift-icon{font-size:2.7rem;display:block;filter:drop-shadow(0 5px 7px #0005)}.gift-label{display:block;margin-top:8px;font-size:.82rem;color:#fcebc6}.gift small{display:block;color:#b9c8e5;margin-top:3px;font-size:.68rem}
+.panel{margin-top:24px;padding:20px;border:1px solid #ffffff25;border-radius:22px;background:linear-gradient(140deg,#ffffff14,#ffffff08);backdrop-filter:blur(14px);text-align:center}
+.panel h3{font-family:Georgia,serif;color:var(--gold);font-size:1.45rem;margin:0 0 8px}.panel p{color:#e4eaf9;line-height:1.6;margin:0}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.action{border:1px solid #ffffff35;border-radius:99px;padding:11px 16px;background:#ffffff12;color:#fff;cursor:pointer;transition:.2s}.action.primary{background:linear-gradient(100deg,#ffd778,#ffad78);color:#321b19;border:0;font-weight:750;box-shadow:0 6px 20px #ffbd5c33}.action:active{transform:scale(.96)}
+.secret{margin:28px auto 0;text-align:center}.secret button{background:none;border:0;color:#ffdc89;font-size:1rem;padding:12px;cursor:pointer}.secret-message{display:none;margin:8px auto 0;max-width:500px;color:#fff1c7;line-height:1.6;padding:16px;border:1px dashed #ffdc8977;border-radius:16px}
+footer{text-align:center;margin-top:35px;color:#aebcda;font-size:.78rem;line-height:1.8}footer strong{color:#ffdc89}
+.modal{position:fixed;inset:0;background:#020817d9;display:none;place-items:center;padding:20px;z-index:20;backdrop-filter:blur(9px)}.modal.show{display:grid}
+.modal-card{width:min(100%,430px);border:1px solid #ffdf8c77;border-radius:25px;background:linear-gradient(145deg,#1c2c50,#10182e);padding:28px 22px;text-align:center;box-shadow:0 25px 80px #0009;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-emoji{font-size:3.5rem}.modal-card h2{font:700 2rem Georgia,serif;color:var(--gold);margin:8px 0}.modal-card p{line-height:1.65;color:#edf1ff}.close{margin-top:12px;border:0;border-radius:99px;padding:11px 24px;background:var(--gold);color:#2d1b16;font-weight:800}
+.progress{height:5px;background:#ffffff18;border-radius:20px;overflow:hidden;margin-top:17px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fc7,#ffdc78);transition:width .4s}
+@media(max-width:430px){.wrap{width:min(100% - 22px,760px)}.gifts{gap:8px}.gift{min-height:124px;padding:12px 5px}.gift-icon{font-size:2.35rem}.gift-label{font-size:.75rem}.scene{height:275px}.tree{border-left-width:108px;border-right-width:108px;border-bottom-width:235px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<main class="wrap">
+  <div class="topline"><span class="pill"> Hecho con amor y coraje ★</span><span class="pill" id="dateLabel">25 · DICIEMBRE</span></div>
+  <header class="hero">
+    <div class="kicker">Ya que estas aqui...</div>
+    <h1>¡Feliz<br>Navidad carajo!</h1>
+    <p class="subtitle">Oe men te dejo una cosita navideña: tampoco es que te vaya a robar informacion o meterte virus tsss  🎄</p>
+    <div class="scene" aria-label="Árbol de Navidad decorado">
+      <div class="star-top">★</div><div class="tree"></div><div class="trunk"></div><div class="lightstring"></div>
+      <i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i><i class="ornament o4"></i>
+    </div>
+    <span style="color:#ffe5a0;font-size:.9rem">El arbolito sí está bonito, yo también me sorprendí.(no pense que me quedaria bien eh)</span>
+  </header>
+
+  <section>
+    <h2 class="section-title">Empieza abriendo pe, one por one daahh</h2>
+    <p class="hint">Hay seis regalos (me dio flojera hacer mas) no se emocione eh (ninguno es util peeo wueno XD </p>
+    <div class="gifts">
+      <button class="gift" data-gift="0"><span class="gift-icon">🎁</span><span class="gift-label">Este de aquí</span><small>Abre men</small></button>
+      <button class="gift" data-gift="1"><span class="gift-icon">🎀</span><span class="gift-label">El rosadito</span><small>No juzgues</small></button>
+      <button class="gift" data-gift="2"><span class="gift-icon">📦</span><span class="gift-label">La cajita</span><small>Quién sabe</small></button>
+      <button class="gift" data-gift="3"><span class="gift-icon">⭐</span><span class="gift-label">La estrella</span><small>Brilla más que ella</small></button>
+      <button class="gift" data-gift="4"><span class="gift-icon">🧦</span><span class="gift-label">Lo que te falta</span><small>Huele a ti</small></button>
+      <button class="gift" data-gift="5"><span class="gift-icon">💌</span><span class="gift-label">Cartita</span><small>uno normalito</small></button>
+    </div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <p class="hint" id="progressText" aria-live="polite">0 de 6 abiertos vea</p>
+  </section>
+
+  <section class="panel">
+    <h3>La parte de los buenos deseos (ni modo)</h3>
+    <p id="wishText">Que tengas salud, plata lo que nos falta a todos y que el próximo año sea uno en donde puedas ser un crack,idol@, master</p>
+    <div class="actions">
+      <button class="action primary" id="newWish">Otro deseo✨</button>
+      <button class="action" id="confettiBtn">Tirar fueguito🎊</button>
+    </div>
+  </section>
+
+  <div class="secret">
+    <button id="secretBtn">Toca aqui si quieres tener virus buah</button>
+    <div class="secret-message" id="secretMessage">Te robare tus fotos... mentira tss, Bueno, gracias por pasar por esta página y Ojalá estés teniendo una Navidad bonita, incluso si no hay pavo en la mesa o no estan las personas que tanto queremos</div>
+  </div>
+
+  <footer>
+    Si llegaste hasta abajo, oficialmente eres sapo/a.<br>
+    <strong>Hecho por Nehemías 😎</strong><br>
+    No soy diseñador, pero tampoco quedó tan mal (o eso creo).<br>
+    Feliz Navidad, tkm. 🎄
+  </footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-emoji" id="modalEmoji">🎁</div>
+    <h2 id="modalTitle">Una sorpresa</h2>
+    <p id="modalText"></p>
+    <button class="close" id="closeModal">Ya, seguir viendo</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = selector => document.querySelector(selector);
+  const gifts = [
+    {emoji:"🧠",title:"Dato que nadie pidió",text:"En estas fechas suele sentirse triste pero feliz, o feliz pero triste, es algo normal porque recuerdss todo lo malo y todo lo bueno que has pasado"},
+    {emoji:"🎅",title:"Tu deseo navideño",text:"Que te llegue salud, tranquilidad y plata. En ese orden, aunque si la plata llega primero tampoco vamos a reclamar."},
+    {emoji:"🧦",title:"Un regalo de alto presupuesto",text:"Felicidades: te ganastes una media q ni existe perp wueno, algo es algo"},
+    {emoji:"🔎",title:"Misión desbloqueada",text:"Reto: manda un «Feliz Navidad» a tu casi algo o a tu crush, no a tu ex, ellos valen mrdt"},
+    {emoji:"🫂",title:"fuera de bromas",text:"Que pases bonito, que no te falte gente que te quiera y que si este año estuvo medio malito, sad y deprimemte, tonces  el que viene te trate mejor. Un abrazito "},
+    {emoji:"💌",title:"El mensaje final",text:"Gracias por abrir esta página hecha con código, monsters y decisiones cuestionables. La hice para sacarte aunque sea una sonrisita. ¿Funcionó o me retiro? JAJA."}
+  ];
+  const wishes = [
+    "Que tengas salud, plata para tus gustos y q el próximo año no te salga con sus payasadas de q volvistes con tu ex.",
+    "Que no te falte comida, gente chévere y un cargador que sí funcione cuando lo necesitas.",
+    "Que tus problemas se resuelvan y que el internet no se vaya justo cuando más lo necesitas. Prioridades.",
+    "Que el próximo año te vaya bonito. Y si no, mínimo que tengas buenas amistades que te ayuden.",
+    "Que se te cumplan tus planes, incluso esos que no le cuentas a nadie porque después te dañan la vida",
+    "Que tengas paz, salud y una buena noticia de esas que te hacen revisar el mensaje dos veces."
+  ];
+  let opened = new Set(), lastWish = -1;
+  const modal = $("#modal");
+  function showModal(item){$("#modalEmoji").textContent=item.emoji;$("#modalTitle").textContent=item.title;$("#modalText").textContent=item.text;modal.classList.add("show");$("#closeModal").focus();}
+  function closeModal(){modal.classList.remove("show");}
+  document.querySelectorAll("[data-gift]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const index=Number(button.dataset.gift);
+      if(!opened.has(index)){
+        opened.add(index);button.querySelector(".gift-icon").textContent="✨";button.querySelector("small").textContent="Ya lo dañaste (abierto)";
+        $("#progressBar").style.width=(opened.size/gifts.length*100)+"%";
+        $("#progressText").textContent=opened.size===6?"Los seis abiertos. Ya puedes volver a tu vida. JAJA.":`${opened.size} de 6 abiertos. Sigue, que ya casi te gradúas de curioso/a.`;
+      }
+      showModal(gifts[index]);const r=button.getBoundingClientRect();sparkle(r.left+r.width/2,r.top);beep(620+index*65);
+      if(opened.size===6&&!button.dataset.completed){button.dataset.completed="yes";setTimeout(()=>showModal({emoji:"🏆",title:"¡Los abriste todos!",text:"¡Bien bieeenn! Has completado esta actividad de dudosa importancia. Gracias por llegar hasta aquí, de verdad. Feliz Navidad. 🎄"}),550);}
+    });
+  });
+  $("#closeModal").addEventListener("click",closeModal);
+  modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+  $("#newWish").addEventListener("click",()=>{
+    let i;do{i=Math.floor(Math.random()*wishes.length);}while(wishes.length>1&&i===lastWish);lastWish=i;
+    $("#wishText").textContent=wishes[i];sparkle(innerWidth/2,innerHeight*.65);beep(740);
+  });
+  $("#secretBtn").addEventListener("click",()=>{
+    const el=$("#secretMessage");el.style.display=el.style.display==="block"?"none":"block";
+    $("#secretBtn").textContent=el.style.display==="block"?"Ya, cerrar el chisme":"Oe, no toques aquí. En serio. 👀";
+    if(el.style.display==="block"){sparkle(innerWidth/2,innerHeight*.7);beep(880);}
+  });
+  $("#confettiBtn").addEventListener("click",()=>{for(let i=0;i<34;i++)setTimeout(()=>sparkle(Math.random()*innerWidth,Math.random()*innerHeight*.8),i*18);beep(520);});
+  function sparkle(x,y){
+    const symbols=["✦","✧","✺","•","✨"];
+    for(let i=0;i<7;i++){const s=document.createElement("span");s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      s.style.cssText=`position:fixed;left:${x+(Math.random()-.5)*90}px;top:${y+(Math.random()-.5)*50}px;color:${["#ffdb7c","#ff91c9","#9beaff","#fff"][i%4]};font-size:${12+Math.random()*17}px;pointer-events:none;z-index:30;transition:transform .8s ease,opacity .8s ease`;
+      document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*100}px,${-35-Math.random()*90}px) rotate(${Math.random()*180}deg)`;s.style.opacity="0";});setTimeout(()=>s.remove(),900);}
+  }
+  function beep(freq){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(.045,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.17);osc.onended=()=>ctx.close();}catch(_){}}
+  function makeSnow(){const f=document.createElement("div");f.className="snow";f.textContent=Math.random()>.7?"✧":"•";const size=5+Math.random()*10;f.style.cssText=`left:${Math.random()*100}vw;font-size:${size}px;opacity:${.35+Math.random()*.6};--drift:${(Math.random()-.5)*130}px;animation-duration:${5+Math.random()*8}s`;document.body.appendChild(f);setTimeout(()=>f.remove(),14000);}
+  setInterval(makeSnow,260);for(let i=0;i<18;i++)setTimeout(makeSnow,i*160);
+  $("#dateLabel").textContent=new Intl.DateTimeFormat("es-EC",{day:"2-digit",month:"long"}).format(new Date()).toUpperCase();
+})();
+</script>
+</body>
+</html>
